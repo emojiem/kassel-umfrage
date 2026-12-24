@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light dark">
+  <title>Ergebnisse</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="config.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1 id="title" tabindex="-1">Ergebnisse</h1>
+
+    <form id="login" novalidate>
+      <label class="label" for="user">Benutzername</label>
+      <input class="field" id="user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false">
+      <label class="label" for="password">Passwort</label>
+      <input class="field" id="password" name="password" type="password" autocomplete="current-password">
+      <p class="error" id="error" role="alert"></p>
+      <div class="actions"><button class="primary" type="submit" id="submit">Anmelden</button></div>
+    </form>
+
+    <div id="results" hidden>
+      <div class="actions toolbar">
+        <button type="button" class="primary" id="open-report">Bericht mit Prozenten</button>
+        <button type="button" id="refresh">Aktualisieren</button>
+        <button type="button" id="csv">Als CSV speichern</button>
+        <button type="button" id="logout">Abmelden</button>
+      </div>
+      <p class="error" id="results-error" role="alert"></p>
+      <div id="content"></div>
+    </div>
+    <div id="report" hidden>
+      <div class="actions toolbar no-print">
+        <button type="button" class="primary" id="print">Drucken / als PDF speichern</button>
+        <button type="button" id="close-report">Zurück</button>
+      </div>
+      <article id="report-content"></article>
+    </div>
+    <noscript><p>Für diese Seite muss JavaScript eingeschaltet sein.</p></noscript>
+  </main>
+</body>
+</html>
