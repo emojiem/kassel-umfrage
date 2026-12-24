@@ -1,0 +1,7 @@
+# Antworten, Schlüssel und private Notizen gehören nie ins öffentliche Repository
+*.csv
+*.xlsx
+*.env
+.env*
+*.md
+!README.md

@@ -1,0 +1,135 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f3f6f5;
+  --card: #ffffff;
+  --text: #17211f;
+  --muted: #52605c;
+  --line: #84918d;
+  --accent: #126b5c;
+  --on-accent: #ffffff;
+  --soft: #e0efeb;
+  --error: #a8201a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111817;
+    --card: #1b2523;
+    --text: #edf3f1;
+    --muted: #afbdb9;
+    --line: #74837f;
+    --accent: #7ed3c1;
+    --on-accent: #0b2520;
+    --soft: #21403a;
+    --error: #ffaaa3;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font: 1.0625rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 2rem;
+}
+h1 { font-size: 2.125rem; line-height: 1.15; margin: 1.5rem 0 1rem; text-wrap: balance; }
+h2 { font-size: 1.5rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+h1:focus, h2:focus { outline: none; }
+p { margin: 0 0 1rem; }
+a { color: var(--accent); }
+.lead { font-size: 1.1875rem; }
+.muted { color: var(--muted); font-size: 1rem; }
+
+.progress { margin: 0 0 1.75rem; color: var(--muted); font-size: .9375rem; }
+progress {
+  display: block;
+  width: 100%;
+  height: .5rem;
+  margin-top: .5rem;
+  border: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--soft);
+}
+progress::-webkit-progress-bar { background: var(--soft); }
+progress::-webkit-progress-value { background: var(--accent); }
+progress::-moz-progress-bar { background: var(--accent); }
+
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 1rem; }
+.hint { margin: 0 0 1rem; color: var(--muted); font-size: 1rem; }
+.option {
+  display: flex;
+  align-items: center;
+  gap: .875rem;
+  min-height: 3.25rem;
+  margin-bottom: .625rem;
+  padding: .625rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  cursor: pointer;
+}
+.option input { width: 1.25rem; height: 1.25rem; margin: 0; flex: none; accent-color: var(--accent); }
+.option:has(input:checked) { background: var(--soft); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.option:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.option input:focus-visible { outline: none; }
+
+.label { display: block; margin: 1.25rem 0 .5rem; font-weight: 600; }
+textarea, .price input {
+  width: 100%;
+  padding: .75rem 1rem;
+  font: inherit;
+  color: inherit;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+}
+textarea { min-height: 7rem; resize: vertical; display: block; }
+.price { display: flex; align-items: center; gap: .75rem; font-size: 1.25rem; }
+.price input { width: 8rem; }
+textarea:focus-visible, .price input:focus-visible, button:focus-visible, a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.error { color: var(--error); font-weight: 600; margin: 1rem 0 0; }
+.error:empty { display: none; }
+.actions { display: flex; gap: .75rem; margin-top: 1.5rem; }
+button {
+  min-height: 3.25rem;
+  padding: .625rem 1.25rem;
+  font: inherit;
+  font-weight: 600;
+  border-radius: .75rem;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+button.primary { flex: 1; background: var(--accent); color: var(--on-accent); }
+button.skip { display: block; margin: .5rem auto 0; border-color: transparent; font-weight: 400; text-decoration: underline; }
+button:disabled { opacity: .6; cursor: default; }
+
+/* Falle für Bots: für Menschen unsichtbar */
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+footer { display: flex; justify-content: center; gap: .5rem; padding: 0 1rem 1rem; }
+footer a { padding: .75rem; color: var(--muted); font-size: 1rem; }
+
+.legal h1 { font-size: 1.75rem; overflow-wrap: anywhere; }
+.legal h2 { font-size: 1.1875rem; margin: 1.75rem 0 .5rem; }
+.legal li { margin-bottom: .375rem; }
+mark { background: #ffe27a; color: #2b2300; padding: 0 .25em; border-radius: .25em; }
